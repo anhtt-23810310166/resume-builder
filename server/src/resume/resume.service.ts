@@ -3,6 +3,7 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CreateResumeDto } from './dto/create-resume.dto';
 import { Resume } from './entities/resume.entity';
+import { randomBytes } from 'node:crypto';
 
 @Injectable()
 export class ResumeService {
@@ -12,12 +13,7 @@ export class ResumeService {
   ) {}
 
   private generateShortId(): string {
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
-    let result = '';
-    for (let i = 0; i < 6; i++) {
-      result += chars.charAt(Math.floor(Math.random() * chars.length));
-    }
-    return result;
+    return randomBytes(16).toString('hex').toUpperCase();
   }
 
   async create(createResumeDto: CreateResumeDto): Promise<Resume> {
@@ -29,16 +25,11 @@ export class ResumeService {
   }
 
   async findOne(id: string): Promise<Resume> {
-    // Attempt to find by UUID first, then by shortId
-    let resume = await this.resumeRepository.findOne({
-      where: { id },
+    // PostgreSQL rejects non-UUID values before a fallback query can run.
+    const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id);
+    const resume = await this.resumeRepository.findOne({
+      where: uuid ? { id } : { shortId: id.toUpperCase() },
     });
-
-    if (!resume) {
-      resume = await this.resumeRepository.findOne({
-        where: { shortId: id.toUpperCase() },
-      });
-    }
 
     if (!resume) {
       throw new NotFoundException(`Resume with ID "${id}" not found`);
@@ -46,21 +37,10 @@ export class ResumeService {
     return resume;
   }
 
-  async update(
-    idOrShortId: string,
-    updateResumeDto: CreateResumeDto,
-  ): Promise<Resume> {
+  async update(idOrShortId: string, updateResumeDto: CreateResumeDto): Promise<Resume> {
     const resume = await this.findOne(idOrShortId);
     resume.data = updateResumeDto;
     return this.resumeRepository.save(resume);
-  }
-
-  async findAll(): Promise<Resume[]> {
-    return this.resumeRepository.find({
-      order: {
-        updatedAt: 'DESC',
-      },
-    });
   }
 
   async remove(id: string): Promise<void> {
@@ -78,7 +58,12 @@ export class ResumeService {
       {
         id: 'modern',
         name: 'Modern',
-        description: 'Two-column design with colored sidebar and skill bars',
+        description: 'Clean layout with accent headings and contact icons',
+      },
+      {
+        id: 'professional',
+        name: 'Professional',
+        description: 'Two-column layout with a skills and education sidebar',
       },
       {
         id: 'minimal',

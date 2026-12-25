@@ -13,11 +13,6 @@ export class ResumeController {
     return this.resumeService.create(createResumeDto);
   }
 
-  @Get()
-  async findAll() {
-    return this.resumeService.findAll();
-  }
-
   @Get('templates')
   getTemplates() {
     return this.resumeService.getTemplates();

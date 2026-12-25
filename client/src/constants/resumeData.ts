@@ -1,6 +1,38 @@
-import { ResumeData } from '@/types/resume';
+import type { ResumeData } from '@/types/resume';
 
-export const initialData: ResumeData = {
+export const sections = {
+  experience: 'Kinh nghiệm làm việc',
+  education: 'Học vấn',
+  skills: 'Kỹ năng',
+  projects: 'Dự án',
+  languages: 'Ngoại ngữ',
+};
+export type Section = keyof typeof sections;
+export const templates = {
+  modern: 'Hiện đại',
+  professional: 'Chuyên nghiệp',
+  classic: 'Cổ điển',
+  minimal: 'Tối giản',
+};
+export const colors = ['#275CE7', '#0C837C', '#7746C7', '#C04D31', '#24324A'];
+export const fonts = { inter: 'Inter', serif: 'Georgia', sans: 'Arial' };
+export interface Draft extends ResumeData {
+  template: keyof typeof templates;
+  title: string;
+  color: string;
+  font: keyof typeof fonts;
+  size: number;
+  locale: 'vi' | 'en';
+  photo: string;
+}
+export const initialData: Draft = {
+  title: 'CV mới',
+  template: 'modern',
+  color: colors[0],
+  font: 'inter',
+  size: 15,
+  locale: 'vi',
+  photo: '',
   fullName: '',
   jobTitle: '',
   email: '',
@@ -15,68 +47,57 @@ export const initialData: ResumeData = {
   projects: [],
   languages: [],
 };
-
-export const templates = [
-  { id: 'classic', name: 'Classic', emoji: '📄' },
-  { id: 'modern', name: 'Modern', emoji: '🎨' },
-  { id: 'minimal', name: 'Minimal', emoji: '✨' },
-  { id: 'professional', name: 'Professional', emoji: '💼' },
-];
-
-export const sampleData: ResumeData = {
-  fullName: 'Alex Johnson',
-  jobTitle: 'Senior Full-Stack Developer',
-  email: 'alex.johnson@email.com',
-  phone: '+1 (555) 987-6543',
-  address: 'San Francisco, CA',
-  linkedin: 'linkedin.com/in/alexjohnson',
-  website: 'alexjohnson.dev',
-  summary: 'Passionate and results-driven Full-Stack Developer with 6+ years of experience building scalable web applications. Proficient in React, Node.js, and cloud technologies. Strong background in agile methodologies and team collaboration.',
+export const sampleData: Draft = {
+  ...initialData,
+  title: 'CV Product Designer',
+  fullName: 'Nguyễn Minh Anh',
+  jobTitle: 'Product Designer',
+  photo: '/portrait.webp',
+  email: 'minhanh.design@gmail.com',
+  phone: '0901 234 567',
+  address: 'Hà Nội, Việt Nam',
+  linkedin: 'linkedin.com/in/minhanh',
+  website: 'minhanh.design',
+  summary:
+    'Product Designer với hơn 4 năm kinh nghiệm thiết kế sản phẩm số trong lĩnh vực thương mại điện tử và công nghệ tài chính. Tôi kết hợp nghiên cứu người dùng với phân tích dữ liệu để tạo ra trải nghiệm đơn giản, hiệu quả và dễ sử dụng.',
   experience: [
     {
-      company: 'TechCorp Inc.',
-      position: 'Senior Full-Stack Developer',
-      startDate: 'Jan 2022',
-      endDate: 'Present',
-      description: '• Led a team of 5 developers to rebuild the core platform using React and Node.js\n• Improved application performance by 40% through code optimization\n• Implemented CI/CD pipelines reducing deployment time by 60%',
+      company: 'Finhay',
+      position: 'Senior Product Designer',
+      startDate: '06/2023',
+      endDate: 'Hiện tại',
+      description:
+        'Tăng 28% tỷ lệ hoàn tất đăng ký bằng cách rút gọn quy trình xác thực từ 7 bước xuống còn 4 bước.\nXây dựng hệ thống thiết kế với hơn 120 thành phần, giúp giảm 35% thời gian bàn giao cho đội phát triển.',
     },
     {
-      company: 'StartupXYZ',
-      position: 'Full-Stack Developer',
-      startDate: 'Mar 2019',
-      endDate: 'Dec 2021',
-      description: '• Built and maintained 3 production-grade web applications\n• Developed RESTful APIs serving 100K+ daily requests\n• Mentored 2 junior developers',
+      company: 'Tiki',
+      position: 'UI/UX Designer',
+      startDate: '03/2021',
+      endDate: '05/2023',
+      description:
+        'Thiết kế lại trải nghiệm thanh toán trên ứng dụng di động, giúp tăng 15% tỷ lệ chuyển đổi.\nPhỏng vấn 30 khách hàng để xác định và xử lý các trở ngại trong quá trình tìm kiếm sản phẩm.',
     },
   ],
   education: [
     {
-      school: 'University of California, Berkeley',
-      degree: 'Bachelor of Science',
-      field: 'Computer Science',
-      startDate: 'Sep 2015',
-      endDate: 'Jun 2019',
+      school: 'Đại học FPT',
+      degree: 'Cử nhân',
+      field: 'Thiết kế đồ họa',
+      startDate: '2017',
+      endDate: '2021',
     },
   ],
-  skills: [
-    { name: 'React.js', level: 'Expert' },
-    { name: 'Node.js', level: 'Expert' },
-    { name: 'TypeScript', level: 'Advanced' },
-    { name: 'Python', level: 'Advanced' },
-    { name: 'PostgreSQL', level: 'Advanced' },
-    { name: 'AWS', level: 'Intermediate' },
-    { name: 'Docker', level: 'Advanced' },
-    { name: 'Git', level: 'Expert' },
-  ],
+  skills: ['Figma', 'Prototyping', 'User Research', 'Design Systems', 'Usability Testing'].map(
+    (name) => ({ name }),
+  ),
   projects: [
     {
-      name: 'E-Commerce Platform',
-      description: 'Full-featured e-commerce platform with real-time inventory management and payment processing.',
-      techStack: 'Next.js, NestJS, PostgreSQL, Stripe',
-      link: 'github.com/alex/ecommerce',
+      name: 'MoneyFlow',
+      techStack: 'Figma, FigJam',
+      link: '',
+      description:
+        'Thiết kế ứng dụng quản lý chi tiêu cá nhân và thử nghiệm nguyên mẫu với 20 người dùng.',
     },
   ],
-  languages: [
-    { name: 'English', level: 'Native' },
-    { name: 'Spanish', level: 'Intermediate' },
-  ],
+  languages: [{ name: 'Tiếng Anh', level: 'IELTS 7.0' }],
 };

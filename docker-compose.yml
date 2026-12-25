@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   db:
     image: postgres:16-alpine
@@ -14,12 +12,11 @@ services:
   backend:
     build: ./server
     ports:
-      - "3002:3002"
-    env_file:
-      - ./server/.env
+      - "127.0.0.1:3002:3002"
     depends_on:
       - db
     environment:
+      - DB_SSL=false
       - DB_HOST=db
       - DB_PORT=5432
       - DB_USERNAME=${DB_USERNAME:-postgres}
@@ -33,9 +30,7 @@ services:
       args:
         - NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL:-http://localhost:3002}
     ports:
-      - "3000:3000"
-    env_file:
-      - ./client/.env
+      - "127.0.0.1:3000:3000"
     depends_on:
       - backend
     restart: always

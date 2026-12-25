@@ -1,4 +1,16 @@
-import { IsString, IsOptional, IsArray, ValidateNested, IsEmail } from 'class-validator';
+import {
+  IsString,
+  IsOptional,
+  IsArray,
+  ValidateNested,
+  IsEmail,
+  IsIn,
+  IsInt,
+  Min,
+  Max,
+  Matches,
+  MaxLength,
+} from 'class-validator';
 import { Type } from 'class-transformer';
 
 export class ExperienceDto {
@@ -140,5 +152,32 @@ export class CreateResumeDto {
 
   @IsOptional()
   @IsString()
-  template?: string; // classic, modern, minimal
+  template?: string;
+
+  @IsOptional()
+  @IsString()
+  title?: string;
+
+  @IsOptional()
+  @Matches(/^#[0-9a-f]{6}$/i)
+  color?: string;
+
+  @IsOptional()
+  @IsIn(['inter', 'serif', 'sans'])
+  font?: string;
+
+  @IsOptional()
+  @IsInt()
+  @Min(12)
+  @Max(18)
+  size?: number;
+
+  @IsOptional()
+  @IsIn(['vi', 'en'])
+  locale?: string;
+
+  @IsOptional()
+  @MaxLength(120000)
+  @Matches(/^(?:|\/portrait\.webp|data:image\/jpeg;base64,[A-Za-z0-9+/=]+)$/)
+  photo?: string;
 }

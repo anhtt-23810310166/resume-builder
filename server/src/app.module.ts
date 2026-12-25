@@ -35,7 +35,7 @@ import { Resume } from './resume/entities/resume.entity';
           database: configService.get<string>('DB_NAME') || 'postgres',
           entities: [Resume],
           synchronize: true,
-          ssl: { rejectUnauthorized: false },
+          ssl: configService.get<string>('DB_SSL') === 'false' ? false : { rejectUnauthorized: false },
         };
       },
     }),
